@@ -1,0 +1,69 @@
+.comparison #nav,
+.comparison .toolbar,
+.comparison .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.comparison #nav {
+  padding: 16px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison .toolbar { justify-content: space-between; }
+.comparison .toolbar label { flex: 0 1 20rem; }
+.comparison .button { font: inherit; cursor: pointer; }
+.comparison .button[aria-current="true"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.comparison .panel {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 26px);
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+}
+
+.comparison .panel h2 { margin-top: 0; }
+.comparison .subtle { color: var(--muted); }
+.comparison .badge { background: var(--tint); padding: 4px 9px; border-radius: 4px; }
+.comparison .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 226px), 1fr));
+  gap: 14px;
+}
+.comparison .wide { grid-column: 1 / -1; }
+
+.comparison :is(input, textarea, select):not([hidden]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 4px 0 0;
+  padding: 8px;
+  font: inherit;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.comparison textarea { min-height: 7rem; resize: vertical; }
+
+.comparison .scroll { overflow: auto; }
+.comparison table { width: 100%; border-collapse: collapse; text-align: left; }
+.comparison :is(th, td) { padding: 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.comparison pre { padding: 14px; }
+.comparison p code { overflow-wrap: anywhere; }
+.comparison .interval {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 3px;
+  text-align: center;
+  margin: 14px 0;
+}
+.comparison .interval span { background: var(--tint); padding: 8px 4px; }
+.comparison .interval span:nth-child(2) { background: var(--blue-soft); color: var(--blue); }
+.comparison .error { border-left: 3px solid var(--blue); padding-left: 8px; font-weight: 650; }
