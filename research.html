@@ -85,7 +85,7 @@
             <h3>BIDMC respiration workflow</h3>
             <p><strong>Question.</strong> Can a declared signal construction be applied across a whole cohort while keeping the observations, states, boundaries, measurements and evidence behind every object?</p>
             <p><strong>Result.</strong> On subject 1, all 169 objects from an independent reference analysis were matched, with a median peak position difference of 10 samples. Across all 53 subjects, 7,086 objects matched the reference, 1,047 were found only by FeatureGraph, and 82 only by the reference. The 1,047 are kept as bounded episodes, not called errors. Temporal symmetry did not agree between the two methods, because they place trough boundaries differently. This is not clinical validation.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/bidmc_object_workflow_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph/blob/main/notebooks/generated_study/bidmc_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/paper/master/featuregraph_master_draft.md" target="_blank" rel="noopener noreferrer">Read the framework paper draft ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/bidmc_object_workflow_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph-research/blob/main/notebooks/generated_study/bidmc_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/paper/master/featuregraph_master_draft.md" target="_blank" rel="noopener noreferrer">Read the framework paper draft ↗</a></p>
           </article>
           <article class="card entry" id="accumulation">
             <p class="eyebrow">Demonstration · earlier analysis code</p>
@@ -104,7 +104,7 @@
             <h3>Smoothing is part of the analysis specification</h3>
             <p><strong>Question.</strong> Is smoothing a neutral cleaning step, or a choice that changes what the analysis says exists?</p>
             <p><strong>Result.</strong> On the 53 BIDMC recordings, the same construction run with a 1-sample window and with a 100-sample window gives object counts that correlate at only 0.39. The ratio between the two counts runs from 1.14 to over 40, depending on the recording.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/paper/compiler/smoothing.md" target="_blank" rel="noopener noreferrer">Read the manuscript ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/paper/compiler/smoothing.md" target="_blank" rel="noopener noreferrer">Read the manuscript ↗</a></p>
           </article>
         </section>
         <section id="transfer">
@@ -116,14 +116,14 @@
             <h3>Tennessee Eastman reactor-pressure transfer</h3>
             <p><strong>Question.</strong> Does a construction chosen on one run hold unchanged on held-out runs, normal operation and other fault classes?</p>
             <p><strong>Result.</strong> The construction was chosen on Fault 2 run 10 and applied unchanged to nine held-out Fault 2 runs and ten normal-operation windows. Peak size separated all ten Fault 2 runs from all ten normal windows. Prominence and event count did not. Some other fault classes produced equal or larger peaks, so this is a repeatable pressure representation, not a Fault 2 classifier.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/tep_pressure_transfer_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph/blob/main/notebooks/generated_study/tep_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/tep_pressure_transfer_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph-research/blob/main/notebooks/generated_study/tep_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a></p>
           </article>
           <article class="card entry" id="physionet-study">
             <p class="eyebrow">Completed · earlier analysis code</p>
             <h3>PhysioNet wearable stress protocols</h3>
             <p><strong>Question.</strong> Can the stress-protocol stages and button-marked boundaries declared by the dataset’s authors be preserved exactly, with one schema across both protocol versions?</p>
             <p><strong>Result.</strong> All 248 declared protocol occurrences from 33 participants kept both source boundaries exactly. All 248 were joined to the matching self-report, and 99 of 99 validation checks passed. The study does not detect stress or validate a physiological biomarker.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/physionet_wearable_protocol_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/physionet_wearable_protocol_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a></p>
           </article>
         </section>
         <section id="interoperability">
@@ -135,14 +135,14 @@
             <h3>CLaP state detection</h3>
             <p><strong>Question.</strong> Can the states an independent detector found be turned into bounded objects without changing the detector’s labels?</p>
             <p><strong>Result.</strong> CLaP found three recurring states and eight change points in a 20,700-sample benchmark series. FeatureGraph represented them as nine bounded objects with eight relations, and reconstructed all 20,700 labels exactly. The study tests the representation of CLaP’s output, not CLaP’s detection quality.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/clap_state_object_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph/blob/main/notebooks/generated_study/clap_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/clap_state_object_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a><a href="https://github.com/featuregraph/featuregraph-research/blob/main/notebooks/generated_study/clap_generated_study.ipynb" target="_blank" rel="noopener noreferrer">Open the notebook ↗</a></p>
           </article>
           <article class="card entry" id="nori-study">
             <p class="eyebrow">Exploratory demonstration · earlier analysis code</p>
             <h3>Nori on PhysioNet protocol objects</h3>
             <p><strong>Question.</strong> Can an independent tabular foundation model run directly on FeatureGraph protocol objects?</p>
             <p><strong>Result.</strong> Yes, without a study-specific adapter. As a predictor of self-reported stress, nothing beat a plain training-mean control, and every learned model had negative out-of-fold R². The demonstration does not show that these summaries predict stress for unseen participants.</p>
-            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/physionet_nori_interoperability_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a></p>
+            <p class="entry-links"><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/physionet_nori_interoperability_study.md" target="_blank" rel="noopener noreferrer">Read the study ↗</a></p>
           </article>
         </section>
         <section id="agents">
@@ -165,7 +165,7 @@
             <li><a href="publications.html">Publications</a>: papers, preprint drafts and archived releases.</li>
             <li><a href="index.html">Updates</a>: essays and posts as the work develops.</li>
             <li><a href="roadmap.html">Roadmap</a>: what is built, what is in development, and what is not claimed.</li>
-            <li><a href="https://github.com/featuregraph/featuregraph/blob/main/artifacts/studies/README.md" target="_blank" rel="noopener noreferrer">The full study guide on GitHub ↗</a></li>
+            <li><a href="https://github.com/featuregraph/featuregraph-research/blob/main/artifacts/studies/README.md" target="_blank" rel="noopener noreferrer">The full study guide on GitHub ↗</a></li>
           </ul>
         </section>
         </div>
