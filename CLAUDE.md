@@ -82,7 +82,7 @@ Agents may write (commit, push, open and merge PRs) only to:
 Agents must **not** write to:
 
 - `featuregraph/state-detection` (private)
-- `featuregraph/featuregraph-core`
+- `featuregraph/featuregraph`
 - `featuregraph/featuregraph-event-dsl`
 - `featuregraph/featuregraph-spatial`
 - any repository with `demo` in its name (today: `featuregraph-api-demo`,
