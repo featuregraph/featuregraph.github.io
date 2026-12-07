@@ -68,12 +68,11 @@ unnoticed. Check where a docs link goes, not whether it resolves.
 
 ## Agent access across the featuregraph organization
 
-Set by Nazia Habib, 2026-11-25. Applies to every AI agent working in any
-`featuregraph` repository.
+Set by Nazia Habib, 2026-11-25; updated 2026-12-06. Applies to every AI agent
+working in any `featuregraph` repository.
 
 Agents may write (commit, push, open and merge PRs) only to:
 
-- `featuregraph/featuregraph`
 - `featuregraph/featuregraph.github.io`
 - `featuregraph/featuregraph-runtime` (private)
 - `featuregraph/featuregraph-api` (private)
@@ -81,12 +80,12 @@ Agents may write (commit, push, open and merge PRs) only to:
 
 Agents must **not** write to:
 
+- `featuregraph/featuregraph` (the main code repository; Nazia manages it
+  herself)
 - `featuregraph/state-detection` (private)
-- `featuregraph/featuregraph`
 - `featuregraph/featuregraph-event-dsl`
 - `featuregraph/featuregraph-spatial`
-- any repository with `demo` in its name (today: `featuregraph-api-demo`,
-  `data-science-demos`)
+- any repository with `demo` in its name (today: `featuregraph-api-demo`)
 - the forks `featuregraph/cohere-labs-blog` and `featuregraph/mathematics_in_lean`
 
 The rule for new repositories: private repositories are writable except
