@@ -5,6 +5,8 @@
   Light and dark (prefers-color-scheme) palettes are defined here.
 */
 :root{
+  --control-gap:.5rem;
+  --action-offset:.75rem;
   --ink:#15211d;
   --text:#2a3833;
   --muted:#53655e;
@@ -50,6 +52,17 @@ nav a:hover{background:transparent;color:var(--blue);text-decoration:none}
 .section-label{border-bottom-color:var(--line)}
 .tag{background:var(--blue-soft);color:var(--blue);border-radius:4px;font-weight:500;letter-spacing:.06em}
 .date{color:var(--muted);font-weight:500}
+
+/* Button groups share the same gap horizontally and when they wrap. */
+main :is(.actions,.audience-bar,.featured-publication-links,.track-actions,.form-actions),
+main .entry-links:has(>.button),main.comparison #nav{
+  display:flex; flex-wrap:wrap; gap:var(--control-gap);
+}
+main .actions,main .track-actions{margin-block-start:var(--action-offset)}
+main .toolbar>.actions{margin-block-start:0}
+main :is(.actions,.track-actions,.form-actions,.featured-publication-links,.audience-bar,.entry-links)>.button{
+  margin:0;
+}
 
 /* Buttons */
 .button{
