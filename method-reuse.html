@@ -21,6 +21,7 @@
       .results caption{text-align:left;margin-bottom:.5rem;font-weight:600}
       .results th,.results td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right}
       .results th:first-child{text-align:left}
+      #development-studies th,#development-studies td{text-align:left;vertical-align:top}
       .results thead,.results tfoot{background:var(--tint)}
     </style>
   </head>
@@ -66,6 +67,18 @@
       <section><h2>What the pilot measures</h2>
         <p>These runs repeated one researcher-defined question using <code>command-a-03-2025</code> and <code>respiratory-low-cycle-cohort.v1</code>. The percentages measure inference tokens for reuse and exclude the initial work of preparing the method and data. Savings on other questions and datasets remain open.</p>
         <p>Command-line receipt: <code>command-a-low-cycle-20261210T190808Z.jsonl</code>. Workspace snapshot: <code>6e39b7aff1ca</code>.</p>
+      </section>
+      <section id="development-studies"><h2>Follow-up studies · 14 December 2026</h2>
+        <p>Three development runs checked the measurements for a broader evaluation. Token savings have been measured only for the CapnoBase pilot above.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Development study results"><table>
+          <caption>What the three studies established</caption>
+          <thead><tr><th scope="col">Study</th><th scope="col">Data examined</th><th scope="col">Development result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://physionet.org/content/bidmc/1.0.0/">BIDMC respiration</a></th><td>5 development recordings</td><td>The reconstruction reproduced confidence decisions and eligible counts on all five. In recording 33, only 74 of 105 detected peaks matched the second reader within 0.496 seconds.</td></tr>
+            <tr><th scope="row"><a href="https://physionet.org/content/wearable-device-dataset/1.0.1/">Wearable heart rate</a></th><td>2 aerobic participants</td><td>Exercise heart rate averaged 21.06 beats/min above baseline with equal weight per participant. Recovery was below baseline for one participant and above it for the other.</td></tr>
+            <tr><th scope="row"><a href="https://doi.org/10.7910/DVN/6C3JR1">Tennessee Eastman reactor pressure</a></th><td>10,500 training runs</td><td>With a 2,690 kPa threshold and one intervening sample allowed, 19,687 excursions qualified. An independent scan reproduced the boundaries and above-threshold counts of every qualifying event.</td></tr>
+          </tbody></table></div>
+        <p>The planned token comparison covers two held-out questions per study and three paired repeats per question. All 18 pairs remain pending.</p>
       </section>
     </main>
     <footer>
