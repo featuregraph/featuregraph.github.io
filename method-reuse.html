@@ -47,12 +47,13 @@
   <a href="https://featuregraph.ai/workspace#top">Try the workspace (beta)</a>
 </div>
     <main class="page-shell results">
-      <p class="section-label">CapnoBase method-reuse pilot · 10 December 2026</p>
-      <h1>The value of reusing a research method</h1>
-      <p><strong>Reusing a saved method reduced model token use by 31.9% in a paired workspace trial.</strong> Two fresh Cohere Command A sessions answered the same question and returned the same verified set of recordings. The session that found the lab’s method produced an acceptable analysis plan on its first attempt.</p>
-      <p>Across three command-line pairs, the saved method reduced total token use by <strong>46.3%</strong> and eliminated <strong>five revisions</strong>. For a team repeating an analysis, the value is that an earlier decision carries forward. The researcher can review how the rule applies to the new data without having to explain the rule again.</p>
+      <p class="section-label">Research software pilot · 10 December 2026</p>
+      <h1>Reusing an expert’s analysis reduced model usage and researcher corrections.</h1>
+      <p>FeatureGraph is software for teams that analyze scientific and engineering data. It lets a specialist save the rules for a recurring analysis. A colleague can then ask an AI assistant to apply those rules to a new dataset. FeatureGraph runs the calculation and records how it reached the answer.</p>
+      <p>We tested a respiratory researcher’s rule for finding recordings with low breathing-cycle counts. With the saved rule, the assistant proposed the correct analysis on its first try. Without it, the researcher had to correct the assistant’s choice of cutoff. Both sessions ultimately identified the same 25 recordings.</p>
+      <p><strong>The business value is in the repeat run.</strong> Each avoided correction removes a model call and a review cycle for the researcher. A team that runs the same analysis regularly can reuse the original expert decision each time. In the live workspace pair, reuse saved one correction and <strong>31.9% of model tokens</strong>. Across three command-line pairs, it eliminated <strong>five revisions</strong> and saved <strong>46.3% of tokens</strong>. The pilot measured token use and corrections. Researcher hours and dollar savings remain unmeasured.</p>
       <section><h2>What we tested</h2>
-        <p>We asked, “Which CapnoBase recordings belong in the lab’s low-cycle group?” The lab had defined “low-cycle” in an earlier respiratory study, BIDMC. The rule selects recordings that pass the detector’s confidence check, computes their mean complete-cycle count, and returns those strictly below it.</p>
+        <p>We asked an AI assistant to find recordings with fewer breathing cycles than the group average. The researcher had defined the rule on one set of respiratory recordings (BIDMC) and wanted to apply it to another (CapnoBase). The assistant used Command A, a language model from Cohere. The rule selects recordings that pass the detector’s confidence check, computes their mean complete-cycle count, and returns those strictly below it.</p>
         <p>Both sessions searched for the method. Only one received it. That session applied the rule to CapnoBase and recomputed the cutoff on the new data. The other proposed a fixed cutoff of 16 cycles and needed a researcher correction. Both identified the same 25 of 38 eligible recordings below the mean of 125.18 cycles. FeatureGraph independently verified the recording IDs and cycle counts.</p>
       </section>
       <section><h2>Results across paired trials</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
