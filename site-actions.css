@@ -1,0 +1,45 @@
+/* Public product actions on the website, workspace and assistant. */
+.fg-product-links {
+  --fg-action-page: #f4f7f5;
+  --fg-action-line: #d3dcd7;
+  --fg-action-muted: #53655e;
+  --fg-action-accent: #0b6e5f;
+  --fg-action-hover: #e0efeb;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 8px clamp(12px, 3vw, 36px);
+  margin: 0;
+  background: var(--fg-action-page);
+  border-bottom: 1px solid var(--fg-action-line);
+  font: 400 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg-action-muted);
+}
+.fg-product-links > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--fg-action-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg-action-accent);
+  font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none;
+}
+.fg-product-links > a:hover {background: var(--fg-action-hover); color: var(--fg-action-accent); text-decoration: none}
+.fg-product-links > a:focus-visible {outline: 2px solid var(--fg-action-accent); outline-offset: 2px}
+@media (max-width: 540px) {
+  .fg-product-links {justify-content: flex-start}
+  .fg-product-links > span {flex-basis: 100%}
+}
+@media (prefers-color-scheme: dark) {
+  .fg-product-links {--fg-action-page:#0e1614; --fg-action-line:#26352f; --fg-action-muted:#b8c8c0; --fg-action-accent:#4fd1b0; --fg-action-hover:#1b352e}
+}
