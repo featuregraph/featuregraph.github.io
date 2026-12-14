@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Saved-method pilot results — FeatureGraph</title>
+    <title>Fewer AI tokens and researcher revisions per analysis — FeatureGraph pilot</title>
     <meta
       name="description"
-      content="Paired Command A trials on CapnoBase: model calls, researcher revisions, verified results and input plus output tokens."
+      content="One saved lab method cut AI token use by 46.3% across three paired runs, eliminated five revisions, and returned the same verified result. See the full comparison."
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="theme.css?v=20261104b" />
@@ -47,12 +47,16 @@
   <a href="https://featuregraph.ai/workspace#top">Try the workspace (beta)</a>
 </div>
     <main class="page-shell results">
-      <p class="section-label">Research results · 10 December 2026</p>
-      <h1>Reusing a saved method on CapnoBase</h1>
-      <p>Cohere Command A used <strong>31.9% fewer tokens in a workspace pair</strong> and <strong>46.3% fewer across three command-line pairs</strong> when it could retrieve the lab’s saved method. Both paths returned the same 25 recordings.</p>
+      <p class="section-label">CapnoBase method-reuse pilot · 10 December 2026</p>
+      <h1>One saved lab method cut AI token use by 46.3% and eliminated five revisions.</h1>
+      <p>Across three paired command-line trials, Cohere Command A used <strong>8,268 tokens with the saved method</strong> and <strong>15,402 without it</strong>. All six sessions returned the same verified set of 25 recordings. In a separate live workspace pair, reuse cut tokens by <strong>31.9%</strong> and researcher corrections from one to zero.</p>
+      <section><h2>Why a research team would use this</h2>
+        <p>A lab had already decided what “low-cycle” meant. When a researcher asked the same question about a new dataset, the assistant needed that local definition. Without it, the assistant proposed its own cutoff and the researcher had to intervene. FeatureGraph made the earlier decision available as a method the assistant could retrieve and run.</p>
+        <p>For a team that repeats an analysis across experiments, the opportunity is to spread the work of defining the method across many runs. Each avoided revision saves a round of review and another model call. This pilot counted revisions and tokens. The financial return depends on how often the method is reused, model pricing, researcher time, and the cost of maintaining the method.</p>
+      </section>
       <section><h2>One question, two fresh sessions</h2>
         <p>“Which CapnoBase recordings belong in the lab’s low-cycle group?” The lab had defined this group in a previous BIDMC respiratory study. Select recordings that pass the detector’s confidence check, compute their mean complete-cycle count, and return those strictly below it. The cutoff is recalculated for the target dataset.</p>
-        <p>Both workspace sessions searched for a method. The session that found the rule applied it on its first proposal. The other proposed a fixed cutoff of 16 cycles and needed a correction. After approval, FeatureGraph executed the query and independently checked the returned IDs and counts: 25 of 38 eligible recordings were below the CapnoBase mean of 125.18 cycles.</p>
+        <p>Both workspace sessions searched for a method. The session that found the rule applied it on its first proposal. The other proposed a fixed cutoff of 16 cycles and needed a correction. After approval, FeatureGraph executed the query and independently checked the returned IDs and counts. The result was 25 of 38 eligible recordings below the CapnoBase mean of 125.18 cycles.</p>
       </section>
       <section><h2>Results by pair</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
         <table><caption>Provider-reported input and output tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Without method</th><th scope="col">With method</th><th scope="col">Saved</th><th scope="col">Reduction</th></tr></thead>

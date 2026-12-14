@@ -16,7 +16,7 @@
   margin: 0;
   background: var(--fg-action-page);
   border-bottom: 1px solid var(--fg-action-line);
-  font: 400 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--fg-action-muted);
 }
 .fg-product-links > a {
@@ -31,7 +31,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--fg-action-accent);
-  font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   text-decoration: none;
 }
 .fg-product-links > a:hover {background: var(--fg-action-hover); color: var(--fg-action-accent); text-decoration: none}
