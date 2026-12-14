@@ -49,13 +49,8 @@
     <main class="page-shell results">
       <p class="section-label">Research software pilot · 10 December 2026</p>
       <h1>Run the analysis again without starting from scratch</h1>
-      <p>Your team has already worked out how to analyze the data. With FeatureGraph, you can save that method and ask your AI assistant to apply it to the next dataset. You can see which records it selected and how it reached the answer.</p>
-      <p>In our pilot, a researcher wanted to know which recordings had fewer breathing cycles than average. With the lab’s saved method, the assistant got the analysis right on its first try. Without it, the researcher had to correct the cutoff. Both found the same 25 recordings.</p>
-      <p>In the workspace trial, skipping that correction reduced AI token use by <strong>31.9%</strong>. Across three command-line pairs, the saved method eliminated <strong>five revisions</strong> and used <strong>46.3% fewer tokens</strong>. We measured model usage and corrections. Staff time and dollar savings remain open questions.</p>
-      <section><h2>What we tested</h2>
-        <p>We asked an AI assistant to find recordings with fewer breathing cycles than the group average. The researcher had defined the rule on one set of respiratory recordings (BIDMC) and wanted to apply it to another (CapnoBase). The assistant used Command A, a language model from Cohere. The rule selects recordings that pass the detector’s confidence check, computes their mean complete-cycle count, and returns those strictly below it.</p>
-        <p>Both sessions searched for the method. Only one received it. That session applied the rule to CapnoBase and recomputed the cutoff on the new data. The other proposed a fixed cutoff of 16 cycles and needed a researcher correction. Both identified the same 25 of 38 eligible recordings below the mean of 125.18 cycles. FeatureGraph independently verified the recording IDs and cycle counts.</p>
-      </section>
+      <p>Save your team’s method in FeatureGraph and run it on the next dataset. In our pilot, reuse eliminated <strong>five revisions</strong> and used <strong>46.3% fewer AI tokens</strong> across three paired trials. Every run found the same 25 recordings.</p>
+      <p>In a separate workspace trial, the researcher avoided one correction and the model used <strong>31.9% fewer tokens</strong>.</p>
       <section><h2>Results across paired trials</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
         <table><caption>Provider-reported input and output tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Without method</th><th scope="col">With method</th><th scope="col">Saved</th><th scope="col">Reduction</th></tr></thead>
         <tbody>
@@ -65,6 +60,10 @@
           <tr><th scope="row">Command line 3</th><td>4,048</td><td>2,756</td><td>1,292</td><td>31.9%</td></tr>
         </tbody><tfoot><tr><th scope="row">Command-line total</th><td>15,402</td><td>8,268</td><td>7,134</td><td><strong>46.3%</strong></td></tr></tfoot></table>
         </div><p>All six command-line sessions returned verified answers. Sessions with the method needed zero revisions. The other three needed five revisions in total. An earlier three-pair batch on the same question saved 39.8%.</p>
+      </section>
+      <section><h2>What we tested</h2>
+        <p>We asked an AI assistant to find recordings with fewer breathing cycles than the group average. The researcher had defined the rule on one set of respiratory recordings (BIDMC) and wanted to apply it to another (CapnoBase). The assistant used Command A, a language model from Cohere. The rule selects recordings that pass the detector’s confidence check, computes their mean complete-cycle count, and returns those strictly below it.</p>
+        <p>Both sessions searched for the method. Only one received it. That session applied the rule to CapnoBase and recomputed the cutoff on the new data. The other proposed a fixed cutoff of 16 cycles and needed a researcher correction. Both identified the same 25 of 38 eligible recordings below the mean of 125.18 cycles. FeatureGraph independently verified the recording IDs and cycle counts.</p>
       </section>
       <section><h2>Where the workspace savings came from</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Workspace token ledger">
         <table><caption>Tokens used at each step</caption><thead><tr><th scope="col">Step</th><th scope="col">Without method</th><th scope="col">With method</th></tr></thead>
