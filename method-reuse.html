@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saved-method pilot results — FeatureGraph</title>
+    <meta
+      name="description"
+      content="Paired Command A trials on CapnoBase: model calls, researcher revisions, verified results and input plus output tokens."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="theme.css?v=20261104b" />
+    <script src="posthog.js" defer></script>
+  <script src="nav.js"></script>
+  <link rel="canonical" href="https://research.featuregraph.ai/method-reuse.html">
+    <style>
+      .results code{overflow-wrap:anywhere}
+      .results section{margin-top:2rem}
+      .results .table-scroll{max-width:100%;overflow-x:auto}
+      .results table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+      .results caption{text-align:left;margin-bottom:.5rem;font-weight:600}
+      .results th,.results td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:right}
+      .results th:first-child{text-align:left}
+      .results thead,.results tfoot{background:var(--tint)}
+    </style>
+  </head>
+  <body>
+    <header>
+  <a class="brand" href="https://featuregraph.ai/" aria-label="FeatureGraph home"><span>◇</span>FeatureGraph</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a href="index.html">Updates</a>
+    <a href="research.html">Research</a>
+    <a href="studies.html" aria-current="page">Studies</a>
+    <a href="software.html">Software</a>
+    <a href="product.html">For Teams</a>
+    <a href="about.html">About</a>
+    <a class="ext ext-first" href="https://featuregraph-framework.readthedocs.io/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+    <a class="ext" href="https://blog.featuregraph.ai/" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+    <a class="ext" href="https://github.com/featuregraph/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </nav>
+</header>
+    <main class="page-shell results">
+      <p class="section-label">Research results · 10 December 2026</p>
+      <h1>Reusing a saved method on CapnoBase</h1>
+      <p>Cohere Command A used <strong>31.9% fewer tokens in a workspace pair</strong> and <strong>46.3% fewer across three command-line pairs</strong> when it could retrieve the lab’s saved method. Both paths returned the same 25 recordings.</p>
+      <section><h2>One question, two fresh sessions</h2>
+        <p>“Which CapnoBase recordings belong in the lab’s low-cycle group?” The lab had defined this group in a previous BIDMC respiratory study. Select recordings that pass the detector’s confidence check, compute their mean complete-cycle count, and return those strictly below it. The cutoff is recalculated for the target dataset.</p>
+        <p>Both workspace sessions searched for a method. The session that found the rule applied it on its first proposal. The other proposed a fixed cutoff of 16 cycles and needed a correction. After approval, FeatureGraph executed the query and independently checked the returned IDs and counts: 25 of 38 eligible recordings were below the CapnoBase mean of 125.18 cycles.</p>
+      </section>
+      <section><h2>Results by pair</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
+        <table><caption>Provider-reported input and output tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Without method</th><th scope="col">With method</th><th scope="col">Saved</th><th scope="col">Reduction</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Workspace</th><td>4,048</td><td>2,756</td><td>1,292</td><td>31.9%</td></tr>
+          <tr><th scope="row">Command line 1</th><td>5,677</td><td>2,756</td><td>2,921</td><td>51.5%</td></tr>
+          <tr><th scope="row">Command line 2</th><td>5,677</td><td>2,756</td><td>2,921</td><td>51.5%</td></tr>
+          <tr><th scope="row">Command line 3</th><td>4,048</td><td>2,756</td><td>1,292</td><td>31.9%</td></tr>
+        </tbody><tfoot><tr><th scope="row">Command-line total</th><td>15,402</td><td>8,268</td><td>7,134</td><td><strong>46.3%</strong></td></tr></tfoot></table>
+        </div><p>All six command-line sessions returned verified answers. Sessions with the method needed zero revisions. The other three needed five revisions in total. An earlier three-pair batch on the same question saved 39.8%.</p>
+      </section>
+      <section><h2>Where the workspace savings came from</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Workspace token ledger">
+        <table><caption>Tokens used at each step</caption><thead><tr><th scope="col">Step</th><th scope="col">Without method</th><th scope="col">With method</th></tr></thead>
+        <tbody><tr><th scope="row">Search</th><td>1,042</td><td>1,042</td></tr><tr><th scope="row">Propose</th><td>1,453</td><td>1,714</td></tr><tr><th scope="row">Revise</th><td>1,553</td><td>0</td></tr><tr><th scope="row">Execute and verify</th><td>0</td><td>0</td></tr></tbody></table></div>
+        <p>Reading the retrieved method cost 261 extra tokens. Avoiding a revision saved 1,553, reducing the total by 1,292 and the number of model calls from three to two.</p>
+      </section>
+      <section><h2>What the pilot measures</h2>
+        <p>These runs repeated one researcher-defined question using <code>command-a-03-2025</code> and <code>respiratory-low-cycle-cohort.v1</code>. The percentages measure inference tokens for reuse and exclude the initial work of preparing the method and data. Savings on other questions and datasets remain open.</p>
+        <p>Command-line receipt: <code>command-a-low-cycle-20261210T190808Z.jsonl</code>. Workspace snapshot: <code>6e39b7aff1ca</code>.</p>
+      </section>
+    </main>
+    <footer>
+  <span>© 2026 FeatureGraph</span>
+  <span>Created by Nazia Habib</span>
+  <a href="https://github.com/featuregraph/featuregraph" target="_blank" rel="noopener noreferrer">MIT-licensed beta</a>
+  <a href="https://zenodo.org/records/21984186" target="_blank" rel="noopener noreferrer">Zenodo</a>
+  <a href="https://orcid.org/0009-0000-5474-277X" target="_blank" rel="noopener noreferrer">ORCID</a>
+</footer>
+  </body>
+</html>

@@ -333,3 +333,7 @@ main pre{max-width:100%;overflow-x:auto}
   main .side-nav a{flex:none;display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:600;white-space:nowrap}
   main .side-nav a:hover,main .side-nav a:active{border-color:var(--blue);color:var(--blue);text-decoration:none}
 }
+
+/* The research landing pages share the public workspace actions. */
+main.page-shell > .audience-bar {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--control-gap,.5rem);margin-bottom:clamp(32px,5vw,48px)}
+main.page-shell > .audience-bar span {color:var(--muted);font-size:.92rem}
