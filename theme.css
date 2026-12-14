@@ -88,7 +88,26 @@ main{border-color:var(--line)}
 .study{background:var(--panel)}
 .study-conclusion{background:var(--tint);border-left-color:var(--blue)}
 .track-grid{border-radius:6px;overflow:hidden}
-.track li{border-bottom-color:var(--line);color:var(--text)}
+/* Feature lists on the homepage and For Teams share their row and marker styles. */
+:is(.track, .page-hero.featured) > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+:is(.track, .page-hero.featured) > ul > li {
+  position: relative;
+  padding: 8px 0 8px 17px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+:is(.track, .page-hero.featured) > ul > li::before {
+  content: "›";
+  position: absolute;
+  left: 2px;
+  color: var(--blue);
+  font-weight: 800;
+}
 .table-wrap,.demo{border-color:var(--line)}
 th{background:var(--tint);color:var(--muted);font-weight:500;letter-spacing:.05em}
 .object-table th{color:var(--muted);font-weight:500;letter-spacing:.05em}
@@ -238,7 +257,7 @@ main p a,main li a,main td a,main summary a,main .date a{font-size:inherit!impor
 .button,.btn,button,main a.text-link{font-size:var(--fs-text)!important}
 main code{font-size:.93em!important}
 main pre,main pre code{font-size:.8125rem!important}
-.resource-list span,.publication-links span,.track li{font-size:var(--fs-text)!important}
+.resource-list span,.publication-links span,:is(.track,.page-hero.featured)>ul>li{font-size:var(--fs-text)!important}
 main [style*="font-size:1.1em"],main [style*="font-size:.9em"]{font-size:var(--fs-text)!important}
 
 /* headers */
