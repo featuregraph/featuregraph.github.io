@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var apex = /^(www\.)?featuregraph\.ai$/.test(location.hostname);
   var mirror = document.querySelector('base[href="https://research.featuregraph.ai/"]');
   var home = ["/", "/index.html"].includes(location.pathname);
-  var actions = document.querySelector("main.page-shell > .audience-bar");
+  var actions = document.querySelector(".fg-product-links");
   // Fly publishes the product entry points. Keep usable HTML links for
   // visitors with JavaScript disabled or an unavailable upstream.
   if (location.hostname === "research.featuregraph.ai" && actions) {
@@ -22,13 +22,12 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .then(function (source) {
         var group = new DOMParser().parseFromString(source, "text/html")
-          .querySelector("main.page-shell > .audience-bar");
+          .querySelector(".fg-product-links, main.page-shell > .audience-bar");
         if (!group) return;
-        var buttons = Array.from(group.querySelectorAll("a.button")).map(function (item) {
+        var buttons = Array.from(group.querySelectorAll("a")).map(function (item) {
           var target = new URL(item.getAttribute("href"), "https://featuregraph.ai/");
           if (target.origin !== "https://featuregraph.ai") throw new Error("Unexpected product URL");
           var link = document.createElement("a");
-          link.className = "button";
           link.href = target.href;
           link.textContent = item.textContent;
           return link;
@@ -54,11 +53,18 @@ document.addEventListener("DOMContentLoaded", function () {
           link.removeAttribute("aria-current");
         });
         nav.replaceChildren(...links.children);
+        // Older Fly releases placed a different action row inside main.
+        // Promote the current public row until those releases are replaced.
+        if (!actions) {
+          var publishedActions = published.querySelector(".fg-product-links");
+          if (publishedActions) {
+            document.querySelector("main.page-shell > .audience-bar")?.remove();
+            header.after(publishedActions);
+          }
+        }
         if (home) {
           var content = published.querySelector("main.page-shell");
           if (content) {
-            var copiedActions = content.querySelector(".audience-bar");
-            if (actions && copiedActions) copiedActions.replaceWith(actions);
             document.querySelector("main.page-shell").replaceWith(content);
           }
         }

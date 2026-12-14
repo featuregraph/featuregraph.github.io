@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Saved-method pilot results — FeatureGraph</title>
+    <title>The value of reusing a research method — FeatureGraph pilot results</title>
     <meta
       name="description"
-      content="Paired Command A trials on CapnoBase: model calls, researcher revisions, verified results and input plus output tokens."
+      content="Reusing a saved method reduced model token use by 31.9% in a paired workspace trial and 46.3% across three command-line pairs. All sessions returned verified answers."
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="theme.css?v=20261104b" />
@@ -41,15 +41,21 @@
     <a class="ext" href="https://github.com/featuregraph/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </nav>
 </header>
+<div class="fg-product-links" role="group" aria-label="FeatureGraph tools">
+  <span>See how FeatureGraph works</span>
+  <a href="https://featuregraph.ai/connect">Connect your agent</a>
+  <a href="https://featuregraph.ai/workspace#top">Try the workspace (beta)</a>
+</div>
     <main class="page-shell results">
-      <p class="section-label">Research results · 10 December 2026</p>
-      <h1>Reusing a saved method on CapnoBase</h1>
-      <p>Cohere Command A used <strong>31.9% fewer tokens in a workspace pair</strong> and <strong>46.3% fewer across three command-line pairs</strong> when it could retrieve the lab’s saved method. Both paths returned the same 25 recordings.</p>
-      <section><h2>One question, two fresh sessions</h2>
-        <p>“Which CapnoBase recordings belong in the lab’s low-cycle group?” The lab had defined this group in a previous BIDMC respiratory study. Select recordings that pass the detector’s confidence check, compute their mean complete-cycle count, and return those strictly below it. The cutoff is recalculated for the target dataset.</p>
-        <p>Both workspace sessions searched for a method. The session that found the rule applied it on its first proposal. The other proposed a fixed cutoff of 16 cycles and needed a correction. After approval, FeatureGraph executed the query and independently checked the returned IDs and counts: 25 of 38 eligible recordings were below the CapnoBase mean of 125.18 cycles.</p>
+      <p class="section-label">CapnoBase method-reuse pilot · 10 December 2026</p>
+      <h1>The value of reusing a research method</h1>
+      <p><strong>Reusing a saved method reduced model token use by 31.9% in a paired workspace trial.</strong> Two fresh Cohere Command A sessions answered the same question and returned the same verified set of recordings. The session that found the lab’s method produced an acceptable analysis plan on its first attempt.</p>
+      <p>Across three command-line pairs, the saved method reduced total token use by <strong>46.3%</strong> and eliminated <strong>five revisions</strong>. For a team repeating an analysis, the value is that an earlier decision carries forward. The researcher can review how the rule applies to the new data without having to explain the rule again.</p>
+      <section><h2>What we tested</h2>
+        <p>We asked, “Which CapnoBase recordings belong in the lab’s low-cycle group?” The lab had defined “low-cycle” in an earlier respiratory study, BIDMC. The rule selects recordings that pass the detector’s confidence check, computes their mean complete-cycle count, and returns those strictly below it.</p>
+        <p>Both sessions searched for the method. Only one received it. That session applied the rule to CapnoBase and recomputed the cutoff on the new data. The other proposed a fixed cutoff of 16 cycles and needed a researcher correction. Both identified the same 25 of 38 eligible recordings below the mean of 125.18 cycles. FeatureGraph independently verified the recording IDs and cycle counts.</p>
       </section>
-      <section><h2>Results by pair</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
+      <section><h2>Results across paired trials</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Paired usage results">
         <table><caption>Provider-reported input and output tokens</caption><thead><tr><th scope="col">Run</th><th scope="col">Without method</th><th scope="col">With method</th><th scope="col">Saved</th><th scope="col">Reduction</th></tr></thead>
         <tbody>
           <tr><th scope="row">Workspace</th><td>4,048</td><td>2,756</td><td>1,292</td><td>31.9%</td></tr>
@@ -78,7 +84,10 @@
             <tr><th scope="row"><a href="https://physionet.org/content/wearable-device-dataset/1.0.1/">Wearable heart rate</a></th><td>2 aerobic participants</td><td>Exercise heart rate averaged 21.06 beats/min above baseline with equal weight per participant. Recovery was below baseline for one participant and above it for the other.</td></tr>
             <tr><th scope="row"><a href="https://doi.org/10.7910/DVN/6C3JR1">Tennessee Eastman reactor pressure</a></th><td>10,500 training runs</td><td>With a 2,690 kPa threshold and one intervening sample allowed, 19,687 excursions qualified. An independent scan reproduced the boundaries and above-threshold counts of every qualifying event.</td></tr>
           </tbody></table></div>
-        <p>The planned token comparison covers two held-out questions per study and three paired repeats per question. All 18 pairs remain pending.</p>
+        <p>The planned evaluation covers two held-out questions per study and three paired repeats per question. All 18 pairs remain pending.</p>
+      </section>
+      <section><h2>What funding would establish</h2>
+        <p>We propose paired trials on held-out questions in respiratory physiology, wearable heart rate, and industrial pressure monitoring. For each question, we would report whether both sessions reached a verified answer, the tokens consumed across all attempts, and any researcher corrections. Publishing the queries, receipts, and failed attempts would let a reviewer see where reuse pays off, where it adds overhead, and how much inference each verified answer requires.</p>
       </section>
     </main>
     <footer>
