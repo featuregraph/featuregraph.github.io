@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect your data | FeatureGraph</title><meta name="description" content="Connect an HTTP data source to a private FeatureGraph workspace."><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css?v=20261104b"><script src="nav.js" defer></script><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line)}.guide section{margin:24px 0}.guide li{margin:6px 0}.guide code{overflow-wrap:anywhere}</style></head><body>
+<header>
+  <a class="brand" href="https://featuregraph.ai/" aria-label="FeatureGraph home"><span>◇</span>FeatureGraph</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a href="index.html">Updates</a>
+    <a href="research.html">Research</a>
+    <a href="software.html">Software</a>
+    <a href="product.html">For Teams</a>
+    <a href="about.html">About</a>
+    <a class="ext ext-first" href="https://featuregraph-framework.readthedocs.io/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+    <a class="ext" href="https://blog.featuregraph.ai/" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+    <a class="ext" href="https://github.com/featuregraph/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </nav>
+</header>
+<main class="page-shell guide">
+<section class="page-hero"><p class="section-label">Customer workspace · Limited pilot</p><h1>Connect your data</h1><p>Send measurements from your own application, instrument or streaming source over HTTPS into your private FeatureGraph workspace.</p><p>New registration is currently closed. If you already have an account, sign in below. The pilot is for non-sensitive test data only. Private analysis, saved methods and private agent access are not yet available.</p><div class="actions"><a class="button primary" href="https://accounts.featuregraph.ai/">Sign in to your workspace</a><a class="button" href="#quickstart">HTTP quickstart</a></div></section>
+<section id="quickstart" class="card"><h2>1. Create a connection</h2><p>Sign in, open Data connections, enter a name for your source and select Create connection. Copy the HTTPS endpoint and API key. Store the key securely: it is displayed only when created or regenerated. Do not share it in chats, source code or URLs.</p></section>
+<section class="card"><h2>2. Send your first measurement</h2><p>Send an HTTP POST with a JSON array of records. Each record needs a stable string <code>id</code> and a JSON object <code>data</code>. You define the measurement fields. The server records receipt time separately.</p><p>In Bash, paste your connection endpoint when prompted, then enter your API key (hidden):</p><pre><code>read -r -p "HTTPS endpoint: " FG_URL
+read -rsp "Ingestion API key: " FG_KEY
+echo
+curl --fail-with-body -sS "$FG_URL" \
+  -H "Authorization: Bearer $FG_KEY" \
+  -H "Content-Type: application/json" \
+  --data '[{"id":"sensor-001","data":{"value":42,"unit":"kPa"}}]'
+unset FG_KEY</code></pre><p>For a new connection, the expected first response is:</p><pre><code>{"accepted":1,"duplicates":0,"total":1}</code></pre><p>The endpoint and key are specific to your connection. The same example sent again with identical contents should report one duplicate and no new records.</p></section>
+<section class="card"><h2>3. Connect your streaming source</h2><p>Configure your own software to send batches to the same endpoint using the same bearer key. Use stable record IDs derived from your source; retry with identical IDs and payloads after transient failures. Do not generate a new ID for a retry. A record ID with different contents is rejected. You do not need to keep your browser open.</p><p>Open Data connections to see the stored record count, most recent receipt time and a preview of up to 20 recent records. Signing out does not stop ingestion.</p></section>
+<section class="card"><h2>4. Limits and troubleshooting</h2><ul><li>Up to 5 connections, 100,000 records and 50 MiB of encoded payloads and IDs per workspace.</li><li>At most 500 records and 256 KiB of JSON per request.</li><li>At most 60 accepted batches per connection per minute; shared service limits may also apply.</li><li>HTTP 400: invalid batch or conflicting record ID. Correct the request before retrying.</li><li>HTTP 403: invalid connection or API key. Check your credentials.</li><li>HTTP 409: storage quota reached. Stop sending and contact FeatureGraph.</li><li>HTTP 429 or 503: retry with backoff, using the same record IDs and payloads.</li></ul><p>Use a secret manager for unattended sources. If a key is lost or exposed, regenerate it in Data connections and update your source. The old key stops working; the endpoint and existing records remain unchanged.</p></section>
+<section class="card"><h2>What is available in this pilot?</h2><p>Private workspaces, HTTP ingestion, record previews and connection key management. Direct database connectors, CSV uploads, private agent access and analysis of private data are outside the current pilot. Do not send personal, regulated or business-critical data.</p><div class="actions"><a class="button primary" href="https://accounts.featuregraph.ai/">Open your workspace</a></div></section>
+</main><footer>
+  <span>© 2026 FeatureGraph</span>
+  <span>Created by Nazia Habib</span>
+  <a href="https://github.com/featuregraph/featuregraph" target="_blank" rel="noopener noreferrer">MIT-licensed beta</a>
+  <a href="https://zenodo.org/records/21984186" target="_blank" rel="noopener noreferrer">Zenodo</a>
+  <a href="https://orcid.org/0009-0000-5474-277X" target="_blank" rel="noopener noreferrer">ORCID</a>
+</footer></body></html>
